@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comfys Care - Medical & Health Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        /* Header/Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e74c3c;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-icon, .login-btn, .cart-btn {
+            padding: 8px 15px;
+            background-color: transparent;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .search-icon:hover, .login-btn:hover, .cart-btn:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Hero Slideshow */
+        .slideshow {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background-color: #f8f9fa;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #999;
+        }
+
+        .slide-content {
+            position: absolute;
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .slide-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+        }
+
+        .slide-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .indicator.active {
+            background-color: white;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        /* Product Grid */
+        .product-section {
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+        }
+
+        .product-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .soldout-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #95a5a6;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            min-height: 48px;
+        }
+
+        .product-price {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #1a252f;
+        }
+
+        .add-to-cart:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .view-all {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-all-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent;
+            color: #2c3e50;
+            border: 2px solid #2c3e50;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .view-all-link:hover {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: #2c3e50;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .newsletter-button {
+            padding: 12px 30px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a252f;
+            color: white;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .slideshow {
+                height: 300px;
+            }
+
+            .slide-content h2 {
+                font-size: 28px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        Call/Whatsapp 0704298014
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Comfys Care</a>
+            <nav>
+                <ul>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#policies">Policies</a></li>
+                    <li><a href="#faqs">FAQs</a></li>
+                    <li><a href="#track">Track Order</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="search-icon">Search</button>
+                <button class="login-btn">Log in</button>
+                <button class="cart-btn">Cart</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slideshow -->
+    <section class="slideshow">
+        <div class="slide active">
+            <div class="slide-image">
+                [Upload: Main Banner Image - Shopify_Main_Banner.png - 3840px width]
+            </div>
+            <div class="slide-content">
+                <a href="#" class="cta-button">Shop Now</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image">
+                [Upload: Dietary Supplements Banner - 3840px width]
+            </div>
+            <div class="slide-content">
+                <h2>Elevate your well-being</h2>
+                <a href="#" class="cta-button">Shop Here</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image">
+                [Upload: BP Monitors Banner - 3840px width]
+            </div>
+            <div class="slide-content">
+                <a href="#" class="cta-button">Shop here</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-image">
+                [Upload: Skin Care Banner - 3840px width]
+            </div>
+            <div class="slide-content">
+                <a href="#" class="cta-button">Shop Here</a>
+            </div>
+        </div>
+        <div class="slide-indicators">
+            <span class="indicator active"></span>
+            <span class="indicator"></span>
+            <span class="indicator"></span>
+            <span class="indicator"></span>
+        </div>
+    </section>
+
+    <!-- Valentine's Deals Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Valentine's Deals</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Omron M1 Basic - OmronM1BasicMainimage.png - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron M1 Basic - Blood Pressure Monitor</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh4,200.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Omron HN289 Scale - Omron_Scale_grey.jpg - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron HN289 Personal Weighing Scale</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh4,050.00</span>
+                            <span class="original-price">Ksh4,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: JUMPER BP Monitor - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">JUMPER Upper arm blood pressure monitor</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,250.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Omron M3 - OmronM3Mainimage.png - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron M3 Blood Pressure (BP) Monitor Original- With Large Cuff & 1 Year Warranty</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh11,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Jumper Digital Weight Scale - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jumper Digital Weight Scale</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,250.00</span>
+                            <span class="original-price">Ksh2,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Momeasy Double Wearable Electric Breast Pump - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy Double Wearable Electric Breast Pump (Model:45824)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh4,750.00</span>
+                            <span class="original-price">Ksh5,000.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Momeasy Single Wearable Electric Breast Pump - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy Single Wearable Electric Breast Pump (Model:45825)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,599.00</span>
+                            <span class="original-price">Ksh3,800.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Momeasy manual breast pump - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy manual breast pump (Model:45607N)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,000.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Pressure Monitors Section -->
+    <section class="product-section" style="background-color: white;">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Blood Pressure Monitors</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Omron M1 Basic - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron M1 Basic - Blood Pressure Monitor</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,950.00</span>
+                            <span class="original-price">Ksh4,200.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Omron M2 - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron M2 Blood Pressure (BP) Monitor - With Memory</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh6,700.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Omron M2 Basic - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron M2 Basic Blood Pressure (BP) Monitor</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh5,800.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Omron M3 - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Omron M3 Blood Pressure (BP) Monitor Original- With Large Cuff & 1 Year Warranty</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh11,000.00</span>
+                            <span class="original-price">Ksh11,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Large Adult Cuff - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Large Adult Size Blood Pressure Machine Upper-Arm Strapping Cuff</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,000.00</span>
+                            <span class="original-price">Ksh3,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: BP Monitor AC Adapter - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Blood Pressure Monitor AC Adapter (Charger)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,500.00</span>
+                            <span class="original-price">Ksh3,000.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Fabia BP Monitor - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Fabia Home Blood Pressure BP Monitor (Large Adult Bicep Cuff And Voice Enabled)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,950.00</span>
+                            <span class="original-price">Ksh4,200.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: M7 Advanced BP Monitor - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">M7 Advanced Blood Pressure (BP) Monitor - 3 YEAR WARRANTY - (With Mobile App Connectivity)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh16,100.00</span>
+                            <span class="original-price">Ksh18,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutritional Supplements Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Nutritional Supplements</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson Collagen - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Collagen Anti-wrinkle Capsules - 60s</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,950.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson Chewable C - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Chewable C 500MG+ D3 500IU Tablets 30's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh900.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson Calcium Magnesium Zinc - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Calcium Magnesium + Zinc Caplets 200's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,950.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson Cranberry Complex - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Cranberry Complex 500mg 60's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,150.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson B6 B12 - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Vitamin B6 + B12 And Folic Acid</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,350.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson Maca - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Maca 1000mg Capsules 45's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,650.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Jamieson Chewable Vitamin C 120s - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Chewable Vitamin C 500mg Tablets 120's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,850.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Jamieson Cod Liver Oil - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Jamieson Cod Liver Oil +Vitamin A +D3 Softgels - 100's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,470.00</span>
+                            <span class="original-price">Ksh1,600.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Sugar Monitors Section -->
+    <section class="product-section" style="background-color: white;">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Blood Sugar Monitors & Accessories</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Comfys Gmate - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">COMFYS GMATE WHEEL BLOOD SUGAR MONITOR PACK (WITH 25 Strips)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,795.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: On call Plus Code Free - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">On call Plus Code Free Test Strips 50's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,200.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: On call Plus Strips - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">On call Plus Glucometer Strips 50's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh900.00</span>
+                            <span class="original-price">Ksh1,200.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Gmate 25 strips - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">25 Comfys Gmate Blood Sugar Test Strips</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh800.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Sinocare iCan - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Sinocare iCan Continuous Glucose Monitoring System</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh18,000.00</span>
+                            <span class="original-price">Ksh22,000.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Blood Lancets - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">General Blood Lancets/Pricking Needles (30 Gauge)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh300.00</span>
+                            <span class="original-price">Ksh400.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Alcohol Swabs - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Alcohol Prep Pads/Swabs (70% Alcohol Concentration)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh200.00</span>
+                            <span class="original-price">Ksh350.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Safe Accu Strips - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Sino Care Safe Accu Blood Sugar Strips - 50s</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,700.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Braces and Supports Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Braces and Supports</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Kedley Ankle Support - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Advanced Ankle Support - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,050.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Kedley Wrist Splint - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Advanced Wrist Splint - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,200.00</span>
+                            <span class="original-price">Ksh2,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Kedley Wrist Support - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Advanced Wrist Support - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,449.00</span>
+                            <span class="original-price">Ksh1,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Kedley Knee Stabilizer - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Knee Support With Stabilizer - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,350.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Kedley Hinged Knee - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Hinged Knee Support (With Dual Hinges) - Universal</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh4,999.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Kedley Patella Brace - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Patella Brace - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,350.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Kedley Back Support - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Advanced Back Support - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,499.00</span>
+                            <span class="original-price">Ksh5,200.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Kedley Waist Band - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Kedley Waist Band/Waist Trimmer - Universal Size</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,549.00</span>
+                            <span class="original-price">Ksh3,500.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mother and Baby Care Section -->
+    <section class="product-section" style="background-color: white;">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Mother and Baby Care Products</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Momeasy Grooming Kit - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy Grooming Kit (Model:45623)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,185.00</span>
+                        </div>
+                        <button class="add-to-cart">Choose options</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Momeasy Silicone Pacifier - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy Silicone Pacifier - Physiological (Model:45563)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh185.00</span>
+                        </div>
+                        <button class="add-to-cart">Choose options</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Momeasy Baby High Chair - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy Baby High Chair (Model:45708)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh4,330.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Momeasy 4 piece Mealtime Set - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy 4 piece Mealtime Set</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh535.00</span>
+                        </div>
+                        <button class="add-to-cart">Choose options</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Momeasy 3pack Feeding Bottle - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Momeasy 3pack Wide-neck Feeding Bottle Set</div>
+                        <div class="product-price">
+                            <span class="current-price">From Ksh700.00</span>
+                        </div>
+                        <button class="add-to-cart">Choose options</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skin Care Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Skin Care</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Garnier Vitamin C Serum - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Garnier Even & Matte Vitamin C serum 30ml</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,600.00</span>
+                            <span class="original-price">Ksh1,750.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Acnes Scar Care - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Acnes Scar Care</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh650.00</span>
+                            <span class="original-price">Ksh800.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Acnes Anti-Acne Soap - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Acnes Anti-Acne Soap - 80gm</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh320.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Acnes Sealing Gel - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Acnes Sealing Gel - 9gm</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh500.00</span>
+                            <span class="original-price">Ksh800.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Garnier Even & Matte Cream - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Garnier Even & Matte Cream Very Oily Skin 40ml</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,150.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Garnier Oil Control Face Wash - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Garnier Oil Control Complete Face Wash 100ml</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,040.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        [Upload: Garnier Charcoal 3-in-1 - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Garnier Pure Active Intense Charcoal 3-in-1 wash, scrub & mask 150ml</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,300.00</span>
+                            <span class="original-price">Ksh1,450.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Acne Soothing Toner - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Acne Soothing Toner - 90ml</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh900.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pregnacare Products Section -->
+    <section class="product-section" style="background-color: white;">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Pregnacare Products</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Pregnacare Conception - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">PREGNACARE Conception Tabs 30's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,600.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Pregnacare Plus - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">PREGNACARE Plus Tablets 28 caps/28 tabs</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,450.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Pregnacare New Mum - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">PREGNACARE New Mum Recovery Tabs 56's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh2,440.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Pregnacare Max - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">PREGNACARE Max 56 Tabs/28 Caps</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh3,150.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Pregnacare Liquid - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">PREGNACARE Liquid 200ml</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,870.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Pregnacare Original - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">PREGNACARE Original Tablets 30s</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,010.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Relief Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="section-header">
+                <h2>Pain Relief Products</h2>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Deep Heat Period Pain Patch - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Deep Heat Period Pain Patch 1's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh385.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="soldout-badge">Sold out</span>
+                        [Upload: Deep Heat Bath Foam - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Mentholatum Deep Heat Bath Foam (350ml)</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh1,033.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Deep Heat Odourless Patch - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Deep Heat Pain Relief Odourless Patch 1's</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh299.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        [Upload: Deep Heat Rub - 533px]
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">Deep Heat Pain Relief Rub 35g</div>
+                        <div class="product-price">
+                            <span class="current-price">Ksh420.00</span>
+                        </div>
+                        <button class="add-to-cart" disabled>Sold out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#" class="view-all-link">View all</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <h2>Subscribe to our News letter</h2>
+        <p>Be the first to know about new collections and exclusive offers.</p>
+        <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Email" required>
+            <button type="submit" class="newsletter-button">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CONTACT US</h3>
+                <p>Email at <a href="mailto:info@comfyshc.com">info@comfyshc.com</a></p>
+                <p>Call <strong>+254 704 298 014</strong></p>
+                <p>Monday to Friday 9:00-17:00</p>
+            </div>
+            <div class="footer-section">
+                <h3>INFO</h3>
+                <ul>
+                    <li><a href="#">Search</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Refund policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026, Comfys Care</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-advance slideshow
+        setInterval(nextSlide, 5000);
+
+        // Manual slide selection
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+    </script>
+</body>
+</html>
